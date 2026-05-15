@@ -5,7 +5,8 @@ export type SubteamKey =
   | "Web Dev"
   | "Electrical"
   | "Mechanical"
-  | "Media";
+  | "Media"
+  | "Communication";
 
 export type SubteamMeta = {
   key: SubteamKey;
@@ -55,5 +56,11 @@ export const SUBTEAM_CATALOG: Record<SubteamKey, SubteamMeta> = {
     title: "Media",
     description:
       "Tells the team’s story. Handles branding, video, socials, documentation, and event visuals to showcase our engineering and results.",
+  },
+  Communication: {
+    key: "Communication",
+    title: "Communication",
+    description:
+      "Handles team communication, outreach, and coordination.",
   },
 };

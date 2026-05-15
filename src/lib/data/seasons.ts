@@ -1,4 +1,4 @@
-import { memberById } from "./members";
+import { memberById, type Person } from "./members";
 import { SUBTEAM_CATALOG, type SubteamKey, type SubteamMeta } from "./subteams";
 
 export type Role =
@@ -9,7 +9,8 @@ export type Role =
   | "Member"
   | "Team Lead"
   | "CTO"
-  | "CEO";
+  | "CEO"
+  | "Software Vice Head";
 
 export type Assignment = {
   subteam: SubteamKey;
@@ -128,49 +129,119 @@ export const seasons: Season[] = [
       "Control",
       "Media",
       "Web Dev",
+      "Communication",
     ],
     roster: [
       {
         personId: "omar-ossama",
-        assignments: [
-          { subteam: "General", roles: ["Team Lead"] },
-          { subteam: "Electrical", roles: ["Head"] },
-        ],
-      },
-      {
-        personId: "abdelrahman-hikal",
-        assignments: [{ subteam: "Mechanical", roles: ["Head"] }],
+        assignments: [{ subteam: "General", roles: ["Team Lead"] }],
       },
       {
         personId: "habiba-amr",
         assignments: [
-          { subteam: "Computer Vision", roles: ["Head"] },
+          { subteam: "General", roles: ["CTO"] },
           { subteam: "Control", roles: ["Head"] },
-          { subteam: "Media", roles: ["Head"] },
         ],
       },
       {
         personId: "maya-hossam",
+        assignments: [{ subteam: "Web Dev", roles: ["Software Vice Head"] }],
+      },
+      {
+        personId: "nour-allam",
         assignments: [
-          { subteam: "Computer Vision", roles: ["Co-Head"] },
           { subteam: "Control", roles: ["Co-Head"] },
         ],
       },
       {
-        personId: "yehia-sharawy",
-        assignments: [
-          { subteam: "Computer Vision", roles: ["Member"] },
-          { subteam: "Web Dev", roles: ["Head"] },
-          { subteam: "Media", roles: ["Head"] },
-        ],
+        personId: "hassan-yasser",
+        assignments: [{ subteam: "Electrical", roles: ["Head"] }],
+      },
+      {
+        personId: "lenna-gouda",
+        assignments: [{ subteam: "Computer Vision", roles: ["Head"] }],
+      },
+      {
+        personId: "gomana-hossam-eldine",
+        assignments: [{ subteam: "Communication", roles: ["Member"] }],
       },
       {
         personId: "yehia-alaa",
         assignments: [
-          { subteam: "Media", roles: ["Member"] },
-          { subteam: "Mechanical", roles: ["Member"] },
+          { subteam: "Mechanical", roles: ["Head"] },
         ],
       },
+      {
+        personId: "mahmoud-tarek",
+        assignments: [{ subteam: "Media", roles: ["Head"] }],
+      },
+      {
+        personId: "Ahmed-mohamed-fathy",
+        assignments: [{ subteam: "Mechanical", roles: ["Member"] }],
+      },
+      {
+        personId: "Maryam-loay",
+        assignments: [{ subteam: "Computer Vision", roles: ["Member"] }],
+      },
+      {
+        personId: "Abdulrahman-adel",
+        assignments: [{ subteam: "Control", roles: ["Member"] }],
+      },
+      {
+        personId: "Rawa'a-Gamal",
+        assignments: [{ subteam: "Control", roles: ["Member"] }],
+      },
+      {
+        personId: "Jana-Elwazzan",
+        assignments: [{ subteam: "Control", roles: ["Member"] }],
+      },
+      {
+        personId: "darine-elkilany",
+        assignments: [{ subteam: "Control", roles: ["Member"] }],
+      },
+      {
+        personId: "Omar-Abdrabo-Mohamed",
+        assignments: [{ subteam: "Control", roles: ["Member"] }],
+      },
+      {
+        personId: "Omar-El-Sharkawy",
+        assignments: [{ subteam: "Mechanical", roles: ["Member"] }],
+      },
+      {
+        personId: "Salma-Wahba",
+        assignments: [{ subteam: "Mechanical", roles: ["Member"] }],
+      },
+      {
+        personId: "asmaa-ebeid",
+        assignments: [{ subteam: "Control", roles: ["Member"] }],
+      },
+      {
+        personId: "yasmin-ahmed",
+        assignments: [
+          { subteam: "Computer Vision", roles: ["Member"] },
+          { subteam: "Web Dev", roles: ["Member"] },
+        ],
+      },
+      {
+        personId: "youseef-ahmed",
+        assignments: [{ subteam: "Computer Vision", roles: ["Member"] }],
+      },
+      {
+        personId: "sameh-walid",
+        assignments: [{ subteam: "Computer Vision", roles: ["Member"] }],
+      },
+      {
+        personId: "farida-khaled-abdou",
+        assignments: [
+          { subteam: "Computer Vision", roles: ["Member"] },
+          { subteam: "Web Dev", roles: ["Member"] },
+        ],
+      },
+      {
+        personId: "salma-khaled-abdou",
+        assignments: [{ subteam: "Computer Vision", roles: ["Member"] }],
+      },
+      
     ],
   },
 ];
@@ -272,5 +343,5 @@ export function hasRoleInSubteam(
   return roles.some((wanted) => r.includes(norm(wanted)));
 }
 
-export const CURRENT_SEASON_ID = "24-25";
+export const CURRENT_SEASON_ID = "25-26";
 export const ALL_SEASON_IDS = seasons.map((s) => s.id);

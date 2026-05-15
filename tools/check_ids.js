@@ -1,0 +1,13 @@
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve(__dirname, '..');
+const membersPath = path.join(root, 'src', 'lib', 'data', 'members.ts');
+const seasonsPath = path.join(root, 'src', 'lib', 'data', 'seasons.ts');
+const mem = fs.readFileSync(membersPath, 'utf8');
+const sea = fs.readFileSync(seasonsPath, 'utf8');
+const memberIds = Array.from(mem.matchAll(/id:\s*"([^"]+)"/g), m=>m[1]);
+const seasonPersonIds = Array.from(sea.matchAll(/personId:\s*"([^"]+)"/g), m=>m[1]);
+const missing = Array.from(new Set(seasonPersonIds.filter(x=>!memberIds.includes(x)))).sort();
+console.log('missing_in_members:', JSON.stringify(missing));
+if(missing.length>0) process.exit(2);
+console.log('OK - all season personIds are present in members.ts');

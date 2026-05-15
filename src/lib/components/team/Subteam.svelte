@@ -69,6 +69,9 @@
   };
   const ceos = $derived(team.filter((m) => hasAnyRole(m, ["ceo"])));
   const ctos = $derived(team.filter((m) => hasAnyRole(m, ["cto"])));
+  const softwareViceHeads = $derived(
+    team.filter((m) => hasAnyRole(m, ["software vice head"])),
+  );
   const teamlead = $derived(team.filter((m) => hasAnyRole(m, ["team lead"])));
 
   const pickRole = (roles: Role[], preferred: Role[]) => {
@@ -137,6 +140,26 @@
                     {pickRole(
                       board.assignments.flatMap((a) => a.roles),
                       ["CTO"],
+                    )}
+                  </li>
+                  <li>{board.department}</li>
+                </ul>
+              </span>
+            {/each}
+          {/if}
+
+          {#if softwareViceHeads.length}
+            {#each softwareViceHeads as board}
+              <span class="member">
+                <div class="head-card">
+                  <img src={board.src || defaultImg} alt={board.name} />
+                </div>
+                <ul>
+                  <li>{board.name}</li>
+                  <li>
+                    {pickRole(
+                      board.assignments.flatMap((a) => a.roles),
+                      ["Software Vice Head"],
                     )}
                   </li>
                   <li>{board.department}</li>
