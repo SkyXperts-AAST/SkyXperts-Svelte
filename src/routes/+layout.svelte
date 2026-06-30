@@ -16,14 +16,14 @@
 <style>
   @font-face {
     font-family: "Venus Rising";
-    src: url("/src/lib/assets/fonts/VenusRising.ttf") format("truetype");
+    src: url("/fonts/VenusRising.ttf") format("truetype");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
   }
   @font-face {
     font-family: "Bull";
-    src: url("/src/lib/assets/fonts/Bull.ttf") format("truetype");
+    src: url("/fonts/Bull.ttf") format("truetype");
     font-weight: 78 220;
     font-style: normal;
     font-display: swap;
