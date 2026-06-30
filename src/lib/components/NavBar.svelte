@@ -191,7 +191,7 @@
         align-items: center;
       }
     }
-    .navButtons:nth-child(1) {
+    .navButtons {
       display: flex;
       align-items: center;
       flex-direction: column;
